@@ -350,5 +350,24 @@ const MOODS = [
   { key: 'sad',   face: '😢', label: 'حزينة' }
 ];
 
+/* ---------- أذكار التسبيح (Dhikr presets) ---------- */
+const DHIKR_PRESETS = [
+  { key: 'subhan',    text: 'سُبْحَانَ اللهِ',           target: 33 },
+  { key: 'hamd',      text: 'الْحَمْدُ لِلَّهِ',           target: 33 },
+  { key: 'akbar',     text: 'اللهُ أَكْبَر',              target: 34 },
+  { key: 'tahlil',    text: 'لَا إِلَهَ إِلَّا اللهُ',        target: 100 },
+  { key: 'istighfar', text: 'أَسْتَغْفِرُ اللهَ',           target: 100 },
+  { key: 'salah',     text: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّد', target: 100 }
+];
+
+/* ---------- أسماء الأشهر الهجرية ---------- */
+const HIJRI_MONTHS = [
+  'محرَّم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة',
+  'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'
+];
+
 /* ---------- تصدير ---------- */
-window.APP_DATA = { CATEGORIES, QUOTES, STORIES, VIDEOS, LOVE_MESSAGES, MOODS };
+window.APP_DATA = {
+  CATEGORIES, QUOTES, STORIES, VIDEOS, LOVE_MESSAGES, MOODS,
+  DHIKR_PRESETS, HIJRI_MONTHS
+};

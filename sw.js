@@ -1,7 +1,7 @@
 /* وردة أمل — Service Worker
    يحفظ ملفات التطبيق على الجهاز ليعمل بدون إنترنت بعد أول زيارة. */
 
-const CACHE = 'warda-amal-v1';
+const CACHE = 'warda-amal-v2';
 const ASSETS = [
   './',
   './index.html',

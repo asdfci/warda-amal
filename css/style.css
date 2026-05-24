@@ -609,3 +609,412 @@ a:hover { text-decoration: underline; }
 @media (min-width: 600px) {
   .app { box-shadow: 0 0 60px rgba(217, 78, 128, 0.08); border-radius: 0; min-height: 100dvh; }
 }
+
+/* ============================================================
+   Dark mode
+   ============================================================ */
+html[data-theme="dark"] {
+  --rose-50:  #2a1f25;
+  --rose-100: #3a2a31;
+  --rose-200: #523642;
+  --rose-300: #7a4d63;
+  --rose-400: #b06b8a;
+  --rose-500: #ec6c97;
+  --rose-600: #f48fb1;
+  --rose-700: #fbcfe0;
+
+  --ink:        #f5e7ec;
+  --ink-soft:   #c5b1ba;
+  --ink-faded:  #8c7780;
+
+  --white:    #1f161a;
+  --cream:    #2a1d23;
+
+  --shadow:   0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-sm:0 4px 12px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] body {
+  background: linear-gradient(180deg, #1f161a 0%, #2a1d23 100%);
+}
+html[data-theme="dark"] .app-header {
+  background: rgba(31, 22, 26, 0.92);
+  border-bottom-color: #3a2a31;
+}
+html[data-theme="dark"] .bottom-nav {
+  background: #251a20;
+  border-top-color: #3a2a31;
+}
+html[data-theme="dark"] .hero {
+  background: linear-gradient(135deg, #3a2a31, #523642);
+}
+html[data-theme="dark"] .message-bubble {
+  background: linear-gradient(135deg, #3a2a31, #523642);
+  color: var(--ink);
+}
+
+/* ============================================================
+   New components: breathing, tasbih, gratitude, letters,
+   share-card preview, settings, confetti, hijri pill, etc.
+   ============================================================ */
+
+/* ----- Hijri date pill in header ----- */
+.hijri-pill {
+  font-size: 11px;
+  background: var(--rose-100);
+  color: var(--rose-700);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+  margin-inline-start: 4px;
+}
+
+/* ----- Breathing ----- */
+.breathing-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 30px 0;
+  text-align: center;
+}
+.breath-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,
+    rgba(255,255,255,0.6), var(--rose-400) 60%, var(--rose-600));
+  box-shadow: 0 0 60px rgba(236, 108, 151, 0.4);
+  transition: transform 4s cubic-bezier(.55,.05,.45,.95);
+  transform: scale(0.5);
+  position: relative;
+}
+.breath-circle.inhale { transform: scale(1.15); transition-duration: 4s; }
+.breath-circle.hold   { transform: scale(1.15); transition-duration: 4s; }
+.breath-circle.exhale { transform: scale(0.5);  transition-duration: 4s; }
+.breath-circle.rest   { transform: scale(0.5);  transition-duration: 4s; }
+
+.breath-text {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--rose-600);
+  margin-top: 32px;
+  letter-spacing: 1px;
+}
+.breath-counter {
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--rose-700);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin-top: 12px;
+}
+.breath-cycles {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 14px;
+}
+
+/* ----- Tasbih ----- */
+.tasbih-counter-display {
+  text-align: center;
+  font-size: 88px;
+  font-weight: 900;
+  color: var(--rose-600);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  margin: 20px 0 6px;
+  text-shadow: 0 4px 24px rgba(236, 108, 151, 0.25);
+}
+.tasbih-dhikr-text {
+  text-align: center;
+  font-family: var(--font-arabic);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.tasbih-target-line {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+.tasbih-tap {
+  display: block;
+  margin: 0 auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,
+    var(--rose-300), var(--rose-500) 60%, var(--rose-600));
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 12px 40px rgba(236, 108, 151, 0.45);
+  transition: transform .12s, box-shadow .12s;
+  border: 6px solid var(--rose-100);
+}
+.tasbih-tap:active {
+  transform: scale(0.93);
+  box-shadow: 0 4px 18px rgba(236, 108, 151, 0.25);
+}
+.tasbih-progress {
+  margin: 20px auto 12px;
+  width: 80%;
+  height: 8px;
+  background: var(--rose-100);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.tasbih-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose-400), var(--rose-600));
+  transition: width .3s;
+}
+.dhikr-preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 18px;
+}
+.dhikr-preset {
+  background: var(--white);
+  border: 2px solid var(--rose-100);
+  color: var(--ink);
+  padding: 12px;
+  border-radius: 14px;
+  font-family: var(--font-arabic);
+  font-size: 16px;
+  text-align: center;
+  transition: all .2s;
+}
+.dhikr-preset.active {
+  background: var(--rose-500);
+  border-color: var(--rose-500);
+  color: var(--white);
+}
+
+/* ----- Gratitude journal ----- */
+.gratitude-form {
+  background: var(--white);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--rose-100);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+.gratitude-form h3 {
+  color: var(--rose-700);
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+.gratitude-form p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.gratitude-input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--rose-100);
+  background: var(--cream);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  resize: vertical;
+}
+.gratitude-input:focus {
+  outline: none;
+  border-color: var(--rose-400);
+  background: var(--white);
+}
+.gratitude-entry {
+  background: var(--white);
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  border-inline-start: 4px solid var(--rose-300);
+  box-shadow: var(--shadow-sm);
+}
+.gratitude-entry-date {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.gratitude-entry ul {
+  list-style: none;
+  padding: 0;
+}
+.gratitude-entry li {
+  padding: 6px 0;
+  font-size: 14.5px;
+  color: var(--ink);
+  display: flex;
+  gap: 8px;
+}
+.gratitude-entry li::before { content: "🌸"; flex-shrink: 0; }
+
+/* ----- Letters to future self ----- */
+.letter-form {
+  background: var(--white);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--rose-100);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+.letter-input {
+  width: 100%;
+  min-height: 130px;
+  padding: 14px;
+  border: 1.5px solid var(--rose-100);
+  background: var(--cream);
+  border-radius: 14px;
+  font-family: var(--font-arabic);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.letter-input:focus { outline: none; border-color: var(--rose-400); }
+.date-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--rose-100);
+  background: var(--cream);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.letter-card {
+  position: relative;
+  background: linear-gradient(135deg, var(--rose-100), var(--rose-200));
+  padding: 22px 20px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 14px;
+  border: 1px solid var(--rose-200);
+  overflow: hidden;
+}
+.letter-card .seal {
+  position: absolute;
+  top: -8px;
+  inset-inline-end: 14px;
+  font-size: 40px;
+  opacity: 0.85;
+  transform: rotate(15deg);
+}
+.letter-card.sealed { text-align: center; padding: 30px 20px; }
+.letter-card.sealed .lock-emoji { font-size: 56px; display: block; margin-bottom: 12px; }
+.letter-card.sealed .unlock-date {
+  color: var(--rose-700);
+  font-weight: 700;
+  margin-top: 8px;
+}
+.letter-card.sealed .preview { color: var(--ink-soft); font-size: 14px; }
+.letter-card .letter-text {
+  font-family: var(--font-arabic);
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--ink);
+  white-space: pre-wrap;
+  margin-bottom: 10px;
+}
+.letter-card .letter-meta {
+  font-size: 12px;
+  color: var(--rose-700);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ----- Settings ----- */
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--white);
+  border: 1px solid var(--rose-100);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: var(--ink);
+  gap: 12px;
+}
+.setting-row .setting-label { font-weight: 500; flex: 1; }
+.setting-row .setting-hint { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.setting-row input[type="text"] {
+  flex: 0 1 200px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--rose-100);
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  text-align: end;
+}
+.theme-pick {
+  display: flex;
+  gap: 6px;
+}
+.theme-pick button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: var(--rose-50);
+  color: var(--rose-700);
+  border: 1.5px solid transparent;
+}
+.theme-pick button.active {
+  background: var(--rose-500);
+  color: var(--white);
+}
+
+/* ----- Confetti canvas overlay ----- */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+
+/* ----- Shareable card preview modal ----- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: grid;
+  place-items: center;
+  z-index: 80;
+  padding: 20px;
+  animation: fade-in .25s;
+}
+.modal-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+}
+.modal-box img {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.modal-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.modal-close {
+  margin-top: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+

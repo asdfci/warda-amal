@@ -1,7 +1,7 @@
 /* وردة أمل — Service Worker
    يحفظ ملفات التطبيق على الجهاز ليعمل بدون إنترنت بعد أول زيارة. */
 
-const CACHE = 'warda-amal-v2';
+const CACHE = 'warda-amal-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,11 @@ const ASSETS = [
   './css/style.css',
   './js/data.js',
   './js/app.js',
+  './images/01-beach-day.png',
+  './images/02-beach-sunset.png',
+  './images/03-stroller-and-cafe.png',
+  './images/04-cafe-lights.png',
+  './images/05-resting.png',
   'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap'
 ];
 

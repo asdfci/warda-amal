@@ -366,8 +366,44 @@ const HIJRI_MONTHS = [
   'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'
 ];
 
+/* ---------- ذكريات (Memories) ---------- */
+/* صورٌ من أيامكِ الجميلة — اللمسة الأشد دفئًا في التطبيق.
+   لإضافة صورة: ضَعِ الملف في مجلد images/ ثم أضِف عنصرًا هنا. */
+const MEMORIES = [
+  {
+    id: 'mem1',
+    src: 'images/01-beach-day.png',
+    caption: 'يومٌ مشرقٌ على الشاطئ 🌊',
+    sub: 'أنتِ ومن تُحبّين'
+  },
+  {
+    id: 'mem2',
+    src: 'images/02-beach-sunset.png',
+    caption: 'غروبٌ لا يُنسى 🌅',
+    sub: 'أيامٌ ذهبيةٌ تَبقى في القلب'
+  },
+  {
+    id: 'mem3',
+    src: 'images/03-stroller-and-cafe.png',
+    caption: 'أيامٌ دافئةٌ معًا 💕',
+    sub: 'من نُزهة الحديقة إلى لقاءات العائلة'
+  },
+  {
+    id: 'mem4',
+    src: 'images/04-cafe-lights.png',
+    caption: 'ليالٍ مُضيئةٌ بكِ ✨',
+    sub: 'تحت الأضواء، معك وقلبكِ الصغير'
+  },
+  {
+    id: 'mem5',
+    src: 'images/05-resting.png',
+    caption: 'استريحي يا حبيبتي 🌙',
+    sub: 'راحةٌ تَستحقّينها كلَّ يوم'
+  }
+];
+
 /* ---------- تصدير ---------- */
 window.APP_DATA = {
   CATEGORIES, QUOTES, STORIES, VIDEOS, LOVE_MESSAGES, MOODS,
-  DHIKR_PRESETS, HIJRI_MONTHS
+  DHIKR_PRESETS, HIJRI_MONTHS, MEMORIES
 };

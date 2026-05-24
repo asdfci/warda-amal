@@ -12,7 +12,7 @@
 (function () {
   const {
     CATEGORIES, QUOTES, STORIES, VIDEOS, LOVE_MESSAGES, MOODS,
-    DHIKR_PRESETS, HIJRI_MONTHS
+    DHIKR_PRESETS, HIJRI_MONTHS, MEMORIES
   } = window.APP_DATA;
 
   /* ---------- Storage helpers ---------- */
@@ -348,6 +348,82 @@
     return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>`;
   }
 
+  /* ---------- Lightbox ---------- */
+  function openLightbox(memory, fromIndex = 0) {
+    let idx = fromIndex;
+    const img = el('img', { src: memory.src, alt: memory.caption });
+    const cap = el('div', { class: 'lightbox-caption' }, memory.caption);
+    function showAt(i) {
+      idx = (i + MEMORIES.length) % MEMORIES.length;
+      img.src = MEMORIES[idx].src;
+      cap.textContent = MEMORIES[idx].caption;
+    }
+    const box = el('div', { class: 'lightbox', onclick: (e) => {
+      if (e.target.classList.contains('lightbox') || e.target.classList.contains('lightbox-close')) close();
+      else showAt(idx + 1);  // tap image → next
+    }},
+      el('button', { class: 'lightbox-close', 'aria-label': 'إغلاق' }, '×'),
+      img, cap
+    );
+    function close() { box.remove(); document.removeEventListener('keydown', onKey); }
+    function onKey(e) {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') showAt(idx - 1);   // RTL: right=prev
+      else if (e.key === 'ArrowLeft')  showAt(idx + 1);   // RTL: left=next
+    }
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(box);
+  }
+
+  /* ---------- Memories slider component ---------- */
+  function memoriesSlider({ withHeader = true } = {}) {
+    if (!MEMORIES?.length) return el('div', {});
+
+    const dotsWrap = el('div', { class: 'slider-dots' });
+    const dots = MEMORIES.map((_, i) => {
+      const d = el('div', { class: 'slider-dot' + (i === 0 ? ' active' : '') });
+      dotsWrap.appendChild(d);
+      return d;
+    });
+
+    const slides = MEMORIES.map((m, i) => el('div', {
+      class: 'slide',
+      onclick: () => openLightbox(m, i)
+    },
+      el('div', { class: 'slide-image-wrap' },
+        el('img', { src: m.src, alt: m.caption, loading: 'lazy' })),
+      el('div', { class: 'slide-caption' },
+        el('div', { class: 'title' }, m.caption),
+        el('div', { class: 'sub' }, m.sub || ''))
+    ));
+
+    const track = el('div', { class: 'slider' }, ...slides);
+
+    // Update dots based on which slide is centered
+    track.addEventListener('scroll', () => {
+      const tr = track.getBoundingClientRect();
+      const cx = tr.left + tr.width / 2;
+      let best = 0, bestDist = Infinity;
+      slides.forEach((s, i) => {
+        const r = s.getBoundingClientRect();
+        const dist = Math.abs(r.left + r.width / 2 - cx);
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i === best));
+    }, { passive: true });
+
+    const wrap = el('section', { class: 'memories-section' });
+    if (withHeader) {
+      wrap.appendChild(el('div', { class: 'memories-header' },
+        el('h2', {}, '🌸 لحظاتٌ من قلبكِ'),
+        el('button', { class: 'see-all', onclick: () => navigate('memories') }, 'كل الصور ›')
+      ));
+    }
+    wrap.appendChild(track);
+    wrap.appendChild(dotsWrap);
+    return wrap;
+  }
+
   /* ============================================================
      PAGES
      ============================================================ */
@@ -376,12 +452,12 @@
     );
 
     const tiles = [
+      { route: 'memories',  emoji: '📸', label: 'ذكرياتكِ',     sub: 'لحظاتٌ من قلبكِ' },
       { route: 'breathing', emoji: '🫁',  label: 'تنفّس',       sub: 'لحظة هدوء' },
       { route: 'tasbih',    emoji: '📿', label: 'تسبيح',       sub: 'سَكِّني قلبكِ' },
       { route: 'gratitude', emoji: '🙏', label: 'الامتنان',     sub: 'ثلاثة أشياء جميلة' },
       { route: 'letters',   emoji: '💌', label: 'رسائلكِ',      sub: 'إلى نفسكِ المستقبلية' },
       { route: 'quotes',    emoji: '🌷', label: 'اقتباسات',     sub: 'كلمات داعمة' },
-      { route: 'stories',   emoji: '📖', label: 'قصص أمل',     sub: 'نساء قويات' },
       { route: 'messages',  emoji: '💗', label: 'رسائل حب',    sub: 'من زوجكِ والعائلة' },
       { route: 'mood',      emoji: '🌈', label: 'مزاجي اليوم', sub: 'سجِّلي شعوركِ' }
     ];
@@ -398,8 +474,28 @@
 
     return el('div', {},
       hero,
+      memoriesSlider({ withHeader: true }),
       el('h2', { class: 'section-title' }, '🌸 اكتشفي'),
       grid
+    );
+  }
+
+  function pageMemories() {
+    return el('div', {},
+      el('h2', { class: 'section-title' }, '📸 لحظاتٌ من قلبكِ'),
+      el('p', { style: 'color:var(--ink-soft);font-size:14px;margin:0 4px 14px;' },
+        'مرّري الصور أفقيًّا، أو اضغطي على أيِّ صورة لتراها كاملة.'),
+      memoriesSlider({ withHeader: false }),
+      el('div', { class: 'card', style: 'margin-top:18px;background:var(--rose-50);text-align:center;' },
+        el('p', { style: 'font-size:13.5px;color:var(--ink-soft);line-height:1.8;' },
+          'لإضافة صور جديدة: ضَع الملف في مجلد ',
+          el('code', { style: 'background:var(--white);padding:2px 6px;border-radius:6px;' }, 'images/'),
+          ' وأضِف عنصرًا في قائمة ',
+          el('code', { style: 'background:var(--white);padding:2px 6px;border-radius:6px;' }, 'MEMORIES'),
+          ' داخل ملف ',
+          el('code', { style: 'background:var(--white);padding:2px 6px;border-radius:6px;' }, 'js/data.js'),
+          '.'
+        ))
     );
   }
 
@@ -603,6 +699,7 @@
 
   function pageMore() {
     const items = [
+      { icon: '📸', label: 'ذكرياتكِ',         route: 'memories' },
       { icon: '🫁', label: 'تمرين التنفّس',    route: 'breathing' },
       { icon: '📿', label: 'تسبيح',            route: 'tasbih' },
       { icon: '🙏', label: 'يوميات الامتنان',  route: 'gratitude' },
@@ -991,7 +1088,8 @@
     tasbih:    { render: pageTasbih,    nav: 'more' },
     gratitude: { render: pageGratitude, nav: 'more' },
     letters:   { render: pageLetters,   nav: 'more' },
-    settings:  { render: pageSettings,  nav: 'more' }
+    settings:  { render: pageSettings,  nav: 'more' },
+    memories:  { render: pageMemories,  nav: 'more' }
   };
 
   function navigate(route) {
